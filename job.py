@@ -1,3 +1,8 @@
-a = 2
+import os
 
-print("coucou", a)
+token = os.getenv("SECRET_API_TOKEN")
+
+if token:
+    print("Le secret est bien récupéré !")
+else:
+    print("Erreur : secret introuvable")

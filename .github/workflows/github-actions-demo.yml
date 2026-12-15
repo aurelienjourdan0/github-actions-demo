@@ -1,10 +1,25 @@
 name: GitHub Actions Demo
 
-on: [push]
+on: workflow_dispatch
 
 jobs:
-  Explore-GitHub-Actions:
+  demo:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python job.py
+
+      - name: Verifier le secret
+        env:
+          SECRET_API_TOKEN: ${{ secrets.SECRET_API_TOKEN }}
+        run: |
+          if [ -n "$SECRET_API_TOKEN" ]; then
+            echo "Secret accessible"
+          else
+            echo "Secret introuvable"
+            exit 1
+          fi
+
+      - name: Executer Python
+        env:
+          SECRET_API_TOKEN: ${{ secrets.SECRET_API_TOKEN }}
+        run: python job.py
